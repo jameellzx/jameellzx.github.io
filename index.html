@@ -179,6 +179,10 @@ html[dir=rtl] .h2.up{text-transform:none}
 .prev{inset-inline-start:8px}.next{inset-inline-end:8px}
 html[dir=rtl] .navbtn svg{transform:scaleX(-1)}
 .reel.hide{display:none}
+.reel.wide{flex-basis:min(440px,85vw)}
+@media(min-width:1400px){.reel.wide{flex-basis:clamp(440px,30vw,600px)}}
+.reel.wide .phone{border-radius:18px}.reel.wide .phone::before{display:none}
+.reel.wide .phone video{aspect-ratio:16/9;border-radius:12px;object-fit:contain}
 .reel-meta a{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--lime)}
 /* carousels (ads + websites): swipe on phones, arrows everywhere */
 .carousel{position:relative}
@@ -347,6 +351,7 @@ footer{background:var(--ink);color:var(--white);padding:56px 0 30px}
       <a href="#proof" data-i18n="nav_proof">Proof</a>
       <a href="#process" data-i18n="nav_process">Process</a>
       <a href="#work" data-i18n="nav_work">My ads</a>
+      <a href="#motion" data-i18n="nav_motion">Motion</a>
       <a href="#faq" data-i18n="nav_faq">FAQ</a>
     </nav>
     <div class="nav-actions">
@@ -436,6 +441,19 @@ footer{background:var(--ink);color:var(--white);padding:56px 0 30px}
   </div>
   <div class="carousel wall-wrap">
     <div class="track-x wall" id="wall"></div>
+    <button class="navbtn prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#0E141C" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button>
+    <button class="navbtn next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#0E141C" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button>
+  </div>
+</section>
+
+<!-- MOTION DESIGN -->
+<section class="sec dark" id="motion" data-sec="motion">
+  <div class="wrap">
+    <h2 class="h2 rv" data-i18n="mo_h">Motion design</h2>
+    <p class="sub rv" data-i18n="mo_sub">Motion graphics, animation and effects, all built by me. Tap to watch with sound.</p>
+  </div>
+  <div class="carousel wall-wrap">
+    <div class="track-x wall" id="mwall"></div>
     <button class="navbtn prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#0E141C" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button>
     <button class="navbtn next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#0E141C" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button>
   </div>
@@ -642,8 +660,44 @@ const ADS = [
   {id:"fullout-demo", brand:"fullout"},
   {id:"fullout-booking", brand:"fullout"}
 ];
+const MOTION = [
+  {id:"fullout-booking", src:"videos/fullout-booking", tag:"spec"},
+  {id:"fullout-demo", src:"videos/fullout-demo", tag:"spec"},
+  {id:"fullout-worst", tag:"spec"},
+  {id:"fullout-plasma", tag:"spec"},
+  {id:"fullout-xmoney", tag:"spec"},
+  {id:"claude-reel", tag:"reel"},
+  {id:"showreel", tag:"own"},
+  {id:"agency-promo", tag:"own"},
+  {id:"the-idea", tag:"own"},
+  {id:"kinetic-typography", tag:"practice"},
+  {id:"glass-panel", tag:"effect", wide:true},
+  {id:"launch-video", tag:"practice", wide:true},
+  {id:"logo-animation", tag:"practice", wide:true},
+  {id:"isometric-animation", tag:"practice", wide:true},
+  {id:"map-animation", tag:"practice", wide:true},
+  {id:"whiteboard-animation", tag:"practice", wide:true}
+];
 const I18N = {
  en:{
+  nav_motion:"Motion", mo_h:"Motion design", mo_sub:"Motion graphics, animation and effects, all built by me. Tap to watch with sound.",
+  motag:{reel:"My reel",spec:"Spec ad",own:"My brand",effect:"Effect",practice:"Practice"},
+  mo:{"fullout-booking":["Book in seconds","Motion graphics walkthrough of booking a class (Fullout Studio)."],
+   "fullout-demo":["Go fullout","The fear in your head vs. real life (Fullout Studio)."],
+   "fullout-worst":["Worst dancer in the room","Spec ad for Fullout Studio."],
+   "fullout-plasma":["Book in seconds · Plasma","Same ad, second visual style."],
+   "fullout-xmoney":["Book in seconds · X Money","Same ad, third visual style."],
+   "claude-reel":["Claude Code reel","Talking reel with animated panels, B-roll and sound design."],
+   "showreel":["15-second showreel","Every cut lands on the beat."],
+   "agency-promo":["Agency promo","Promo for my own ad services."],
+   "the-idea":["The Idea","Short animated story, drawn and animated in code."],
+   "kinetic-typography":["Kinetic typography","Words that move with the voice."],
+   "glass-panel":["Glass panel effect","Speaker slides aside, a glass panel shows the point."],
+   "launch-video":["Product launch","3D launch film for a sample product."],
+   "logo-animation":["Logo animation","Logo reveal with sound."],
+   "isometric-animation":["Isometric","Isometric scenes, three techniques."],
+   "map-animation":["Map animation","Animated route and places on a map."],
+   "whiteboard-animation":["Whiteboard","Hand-drawn explainer, narrated."]},
   name:"Jameel Hilal", nav_process:"Process", nav_work:"My ads", nav_results:"Results", nav_faq:"FAQ",
   cta_call:"Book a call", cta_short:"Talk", cta_work:"Work with me", cta_whatsapp:"Message me on WhatsApp", cta_lets:"Let's do this",
   eyebrow:"Performance Media Strategist · <b>Kuwait</b>",
@@ -715,6 +769,24 @@ const I18N = {
   wa_msg:"Hi Jameel, I saw your portfolio and want to talk about ads for my business.", lang_btn:"العربية"
  },
  ar:{
+  nav_motion:"موشن", mo_h:"موشن ديزاين", mo_sub:"موشن قرافيكس وأنيميشن وإفكتات، كلها من شغلي. اضغط عشان تشوفها بالصوت.",
+  motag:{reel:"ريلي",spec:"إعلان تجريبي",own:"براندي",effect:"إفكت",practice:"تمرين"},
+  mo:{"fullout-booking":["احجز بثواني","موشن قرافيكس يشرح حجز الكلاس (فول آوت ستوديو)."],
+   "fullout-demo":["Go fullout","الخوف اللي براسك مقابل الواقع (فول آوت ستوديو)."],
+   "fullout-worst":["أسوأ راقص بالكلاس","إعلان تجريبي لفول آوت ستوديو."],
+   "fullout-plasma":["احجز بثواني · بلازما","نفس الإعلان بستايل ثاني."],
+   "fullout-xmoney":["احجز بثواني · X Money","نفس الإعلان بستايل ثالث."],
+   "claude-reel":["ريل Claude Code","ريل كلام مع لوحات متحركة وبي رول وتصميم صوت."],
+   "showreel":["شوريل ١٥ ثانية","كل قطع على البيت."],
+   "agency-promo":["إعلان خدماتي","إعلان لخدمات الإعلانات اللي أقدمها."],
+   "the-idea":["الفكرة","قصة أنيميشن قصيرة، مرسومة ومتحركة بالكود."],
+   "kinetic-typography":["كاينتك تايبوقرافي","كلمات تتحرك مع الصوت."],
+   "glass-panel":["إفكت اللوح الزجاجي","المتكلم يتحرك على جنب ولوح زجاجي يبين الفكرة."],
+   "launch-video":["إطلاق منتج","فيلم إطلاق ثري دي لمنتج تجريبي."],
+   "logo-animation":["أنيميشن لوقو","ظهور لوقو مع صوت."],
+   "isometric-animation":["أيزومتريك","مشاهد أيزومتريك بثلاث طرق."],
+   "map-animation":["أنيميشن خريطة","مسار وأماكن متحركة على خريطة."],
+   "whiteboard-animation":["وايتبورد","شرح بالرسم اليدوي مع صوت."]},
   name:"جميل هلال", nav_process:"طريقة العمل", nav_work:"إعلاناتي", nav_results:"النتائج", nav_faq:"الأسئلة",
   cta_call:"احجز مكالمة", cta_short:"تواصل", cta_work:"اشتغل معاي", cta_whatsapp:"راسلني على واتساب", cta_lets:"يلا نبدأ",
   eyebrow:"خبير استراتيجيات الإعلانات · <b>الكويت</b>",
@@ -831,8 +903,33 @@ function renderWall(){
   });
   applyFilter(document.querySelector(".filt.on").dataset.f);
 }
+function renderMotion(){
+  const t = I18N[lang], wall = document.getElementById("mwall");
+  const one = clone => MOTION.map(a=>{
+    const [title,desc] = t.mo[a.id], src = a.src || `videos/motion/${a.id}`;
+    return `<div class="reel${a.wide?' wide':''}" ${clone?'data-clone aria-hidden="true"':''}>
+      <div class="phone" style="position:relative">
+        <video src="${src}.mp4" poster="${src}.jpg" playsinline preload="none" loop></video>
+        <div class="play"><span><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div>
+      </div>
+      <div class="reel-meta"><span class="pill">${t.motag[a.tag]}</span><h4 data-ed="mo.${a.id}.0">${title}</h4><p data-ed="mo.${a.id}.1">${desc}</p></div>
+    </div>`;}).join("");
+  wall.innerHTML = one(false) + one(true);
+  wall.querySelectorAll(".reel video").forEach(v=>{
+    v.addEventListener("click",()=>{
+      const card=v.closest(".reel");
+      if(v.paused){
+        document.querySelectorAll(".reel video").forEach(o=>{if(o!==v){o.pause();o.closest(".reel").classList.remove("playing");}});
+        document.getElementById("heroVid").pause();
+        v.muted=false; card.classList.add("playing");
+        const p=v.play(); if(p) p.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
+      } else { v.pause(); card.classList.remove("playing"); }
+    });
+  });
+  wall.dispatchEvent(new Event("reset"));
+}
 function applyFilter(f){
-  document.querySelectorAll(".reel").forEach(a=>a.classList.toggle("hide", f!=="all" && a.dataset.b!==f));
+  document.querySelectorAll("#wall .reel").forEach(a=>a.classList.toggle("hide", f!=="all" && a.dataset.b!==f));
   document.getElementById("wall").dispatchEvent(new Event("reset"));
 }
 function applyLang(){
@@ -847,7 +944,7 @@ function applyLang(){
   const words = t.marquee.concat(t.marquee);
   document.getElementById("track").innerHTML = words.concat(words).map(w=>`<span>${w}</span>`).join("");
   document.querySelectorAll(".stat .big").forEach(el=>{ if(el.dataset.done) el.textContent = fmt(el, +el.dataset.count); });
-  renderWall(); renderSites();
+  renderWall(); renderMotion(); renderSites();
 }
 function fmt(el,n){
   const d=+(el.dataset.dec||0), p=el.dataset.prefix||"";
